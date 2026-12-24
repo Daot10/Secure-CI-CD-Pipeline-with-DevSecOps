@@ -1,0 +1,150 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+@import '@fontsource/ibm-plex-mono/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-100 text-ink antialiased;
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+*:focus-visible {
+  @apply outline-none ring-2 ring-accent-500 ring-offset-2 ring-offset-white;
+}
+
+/* ---------- Receipt paper preview ---------- */
+.receipt-paper {
+  background: #fff;
+  color: #111;
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-ligatures: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.receipt-paper--faded {
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+}
+
+.receipt-divider--dashed {
+  border-top: 1px dashed currentColor;
+}
+.receipt-divider--solid {
+  border-top: 1px solid currentColor;
+}
+.receipt-divider--none {
+  border-top: 0;
+}
+
+.receipt-signature-line {
+  border-bottom: 1px solid currentColor;
+  min-height: 2.2em;
+}
+
+/* Prevent awkward splits inside line items on paginated paper */
+.receipt-line-item,
+.receipt-block {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* ---------- Print ---------- */
+@media print {
+  @page {
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    height: auto !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  /* Print only the receipt; the wrapper is marked with .print-area */
+  .print-area,
+  .print-area * {
+    visibility: visible !important;
+  }
+
+  .print-area {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: var(--print-width, 80mm) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    background: #fff !important;
+    border-radius: 0 !important;
+  }
+
+  .receipt-paper {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: #000 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+  }
+
+  .receipt-paper * {
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-hide,
+  .no-print {
+    display: none !important;
+  }
+
+  .receipt-line-item,
+  .receipt-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .thermal-roll,
+  .thermal-roll * {
+    break-inside: auto;
+  }
+}
+
+/* Thin scrollbars inside the editor panels */
+.thin-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-slate-300;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}

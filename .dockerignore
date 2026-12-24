@@ -1,0 +1,31 @@
+# Dépendances locales
+node_modules
+
+# Fichiers compilés
+dist
+
+# Git
+.git
+.gitignore
+
+# Variables d'environnement locales
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Tests et couverture
+coverage
+
+# Fichiers Docker
+Dockerfile
+.dockerignore
+
+# Documentation
+README.md
+
+# Fichiers temporaires
+*.tmp

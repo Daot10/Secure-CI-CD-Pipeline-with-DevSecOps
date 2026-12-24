@@ -1,0 +1,242 @@
+# ==========================================
+# RECEIPTFORGE - GITIGNORE
+# React + TypeScript + Vite + DevSecOps
+# ==========================================
+
+
+# ==========================================
+# 1. NODE.JS / NPM
+# ==========================================
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+.npm/
+*.log
+
+
+# ==========================================
+# 2. BUILD / DISTRIBUTION
+# ==========================================
+
+dist/
+dist-ssr/
+build/
+out/
+.vite/
+.cache/
+.temp/
+tmp/
+temp/
+
+
+# ==========================================
+# 3. ENVIRONMENT VARIABLES / SECRETS
+# ==========================================
+
+.env
+.env.*
+!.env.example
+
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+
+secrets/
+.secrets/
+
+credentials.json
+service-account.json
+
+
+# ==========================================
+# 4. TYPESCRIPT
+# ==========================================
+
+*.tsbuildinfo
+*.d.ts.map
+
+
+# ==========================================
+# 5. TESTS / COVERAGE
+# ==========================================
+
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+*.lcov
+
+
+# ==========================================
+# 6. DOCKER
+# ==========================================
+
+# Fichiers locaux Docker
+docker-compose.override.yml
+docker-compose.local.yml
+
+# Archives d'images Docker
+*.tar
+
+# IMPORTANT :
+# Ne pas ignorer Dockerfile,
+# .dockerignore, nginx.conf ou compose.yaml
+
+
+# ==========================================
+# 7. TERRAFORM / INFRASTRUCTURE AS CODE
+# ==========================================
+
+# Répertoire de travail Terraform
+**/.terraform/*
+
+# Fichiers d'état Terraform
+*.tfstate
+*.tfstate.*
+
+# Variables potentiellement sensibles
+*.tfvars
+*.tfvars.json
+
+# Plans Terraform
+*.tfplan
+tfplan
+tfplan.*
+
+# Fichiers de crash
+crash.log
+crash.*.log
+
+# Fichiers de configuration locaux
+.terraformrc
+terraform.rc
+
+# IMPORTANT :
+# Conserver .terraform.lock.hcl dans Git
+# pour assurer la reproductibilité.
+
+
+# ==========================================
+# 8. SECURITY SCANNING
+# ==========================================
+
+# Rapports de sécurité générés localement
+gitleaks-report.json
+gitleaks-report.sarif
+trivy-report.json
+trivy-report.sarif
+checkov-report.json
+checkov-report.sarif
+
+# IMPORTANT :
+# Ne pas ignorer les fichiers de configuration :
+# .gitleaks.toml
+# .checkov.yml
+
+
+# ==========================================
+# 9. IDE / EDITORS
+# ==========================================
+
+.vscode/*
+!.vscode/extensions.json
+
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+
+# ==========================================
+# 10. OPERATING SYSTEM
+# ==========================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.directory
+.Trash-*/
+
+
+# ==========================================
+# 11. TEMPORARY FILES / BACKUPS
+# ==========================================
+
+*.bak
+*.backup
+*.tmp
+*.temp
+*.orig
+*.rej
+*.old
+
+
+# ==========================================
+# 12. LOCAL DATABASES
+# ==========================================
+
+*.sqlite
+*.sqlite3
+*.db
+
+
+# ==========================================
+# 13. LOCAL CONFIGURATION
+# ==========================================
+
+*.local
+.env.local
+.env.development.local
+.env.production.local
+.env.test.local
+
+
+# ==========================================
+# 14. CI/CD
+# ==========================================
+
+# Fichiers temporaires générés par les pipelines
+artifacts/
+reports/
+
+# IMPORTANT :
+# Ne pas ignorer .github/workflows/
+# car les pipelines doivent être versionnés.
+
+
+# ==========================================
+# 15. PROJECT DOCUMENTATION
+# ==========================================
+
+# Conserver les fichiers de documentation
+# README.md
+# LICENSE
+# docs/
+
+
+# ==========================================
+# 16. DEPENDENCY LOCK FILES
+# ==========================================
+
+# IMPORTANT :
+# Ne pas ignorer package-lock.json
+# car npm ci en dépend.
