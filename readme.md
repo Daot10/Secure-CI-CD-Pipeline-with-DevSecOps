@@ -239,3 +239,58 @@ _npm run build_
 
 _npm ci_ échoue sur le conflit _@vitejs/plugin-react / vite@8_, je met à jour le plugin React pour aligner les peer dependencies :
 _npm install -D @vitejs/plugin-react@latest_
+
+**Erreur de vulnerbilite de l'image trvouve par Trivy**
+
+026-12-25T16:19:09Z INFO [vuln] Vulnerability scanning is enabled
+2026-12-25T16:19:09Z INFO [secret] Secret scanning is enabled
+2026-12-25T16:19:09Z INFO [secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-12-25T16:19:09Z INFO [secret] Please see https://trivy.dev/docs/v0.77/guide/scanner/secret#recommendation for faster secret detection
+2026-12-25T16:19:17Z INFO Detected OS family="alpine" version="3.24.4"
+2026-12-25T16:19:17Z INFO [alpine] Detecting vulnerabilities... os_version="3.24" repository="3.24" pkg_num=71
+2026-12-25T16:19:17Z INFO Number of language-specific files num=0
+2026-12-25T16:19:17Z WARN Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+
+Report Summary
+
+┌───────────────────────────────────┬────────┬─────────────────┬─────────┐
+│ Target │ Type │ Vulnerabilities │ Secrets │
+├───────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ receiptforge:scan (alpine 3.24.4) │ alpine │ 9 │ - │
+└───────────────────────────────────┴────────┴─────────────────┴─────────┘
+Legend:
+
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+**Correction**
+Trivy fonctionne parfaitement et a bloqué le pipeline comme prévu à cause de 3 failles HIGH dans les paquets système Alpine de l'image nginx:stable-alpine (busybox, busybox-binsh et ssl_client en version 1.37.0-r31, corrigées dans 1.37.0-r35).
+
+La correction en 1 ligne dans ton Dockerfile
+
+L'image officielle _nginx:stable-alpine_ embarque un paquet busybox qui n'est pas encore à jour. En ajoutant _RUN apk upgrade --no-cache_ dans l'étape production du Dockerfile, Alpine installe immédiatement la version corrigée (_1.37.0-r35_).
+
+Dans Dockerfile, j'ajoute cette ligne juste après _FROM nginx:stable-alpine_ pour mettre à jour les paquets Alpine pour corriger les CVE (ex. busybox) :
+
+_RUN apk update && apk upgrade --no-cache_
+
+Puis je lance le teste de verification en local :
+_docker build -t receiptforge:scan ._
+
+_docker run --rm -v //var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --severity CRITICAL,HIGH --exit-code 1 --ignore-unfixed receiptforge:scan_
+
+\*\*Correction du DNS dans Docker Desktop sur Windows (pour tes builds locaux)
+
+1. Ouvre Docker Desktop > Settings (icône engrenage en haut à droite) > Docker Engine.
+2. Ajoute la clé "dns" dans le bloc JSON :json
+   {
+   "dns": ["8.8.8.8", "1.1.1.1"],
+   "builder": {
+   "gc": {
+   "defaultKeepStorage": "20GB",
+   "enabled": true
+   }
+   }
+   }
+
+(Conserve tes autres clés existantes et ajoute simplement "dns": ["8.8.8.8", "1.1.1.1"],.)

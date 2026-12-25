@@ -24,6 +24,9 @@ RUN npm run build
 # Stage 2: production avec nginx pour servir les fichiers HTML, CSS et JavaScript en production
 FROM nginx:stable-alpine AS production
 
+# Mettre à jour les paquets Alpine pour corriger les CVE (ex. busybox)
+RUN apk update --no-cache
+
 # Suppression de la configuration Nginx par défaut
 RUN rm /etc/nginx/conf.d/default.conf
 
