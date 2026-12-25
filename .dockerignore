@@ -1,12 +1,18 @@
 # Dépendances locales
 node_modules
+**/node_modules
 
 # Fichiers compilés
 dist
+**/dist
 
 # Git
 .git
 .gitignore
+.github
+
+# Dossier/Fichiers terraform
+terraform
 
 # Variables d'environnement locales
 .env

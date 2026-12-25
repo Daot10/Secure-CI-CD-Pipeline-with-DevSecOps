@@ -85,3 +85,64 @@ Ainsi,
 - npm audit bloque le pipeline sur les vulnérabilités de niveau HIGH ou CRITICAL.
 - Trivy bloque le pipeline sur les vulnérabilités HIGH ou CRITICAL disposant d'un correctif.
 - Docker Hub reçoit les images uniquement lorsque tous les jobs précédents réussissent.
+
+#### Creation du fichier de l'infrastructure du code terraform
+
+Ici, j'utilise Terraform pour déployer et gérer ton conteneur Docker localement, sans AWS ni autre serveur cloud car je n'ai pas encore acheté le serveur
+
+J'utilise le provider officiel du registre Terraform kreuzwerker/docker, qui permet de gérer les images et les conteneurs Docker
+
+- vérifier que Docker fonctionne
+
+_docker info_
+
+- accéder au dossier Terraform
+
+_cd terraform_
+
+- initialiser Terraform
+
+_terraform init_
+
+- vérifier la configuration
+
+_terraform fmt_
+_terraform validate_
+
+- prévisualiser les changements
+
+_terraform plan_
+
+- déployer le conteneur
+
+_terraform apply_
+
+Terraform construira l'image Docker et créera le conteneur.
+L'application sera accessible sur le localhost http://localhost:3000
+
+- Pour supprimer le conteneur géré par Terraform :
+
+_terraform destroy_
+
+##### Structure du deployement du projet
+
+receiptforge/
+│
+├── .github/
+│ └── workflows/
+│ └── devsecops.yml
+│
+├── terraform/
+│ └── main.tf
+│
+├── src/
+├── public/
+│
+├── Dockerfile
+├── .dockerignore
+├── nginx.conf
+├── .gitignore
+│
+├── package.json
+├── package-lock.json
+└── vite.config.ts

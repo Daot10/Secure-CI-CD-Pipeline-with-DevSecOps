@@ -95,6 +95,8 @@ docker-compose.local.yml
 
 # Répertoire de travail Terraform
 **/.terraform/*
+terraform/
+
 
 # Fichiers d'état Terraform
 *.tfstate

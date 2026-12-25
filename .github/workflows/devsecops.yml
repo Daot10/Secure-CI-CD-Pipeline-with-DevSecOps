@@ -43,7 +43,7 @@ jobs:
       - name: TypeScript type checking
         run: npm run typecheck
 
-      # Exécution des tests unitaires
+      # Exécution des tests unitaire
       - name: Run unit tests
         run: npm test
 
@@ -113,7 +113,7 @@ jobs:
       - name: Scan Terraform with Checkov
         uses: bridgecrewio/checkov-action@master
         with:
-          directory: .
+          directory: ./terraform
           framework: terraform
           quiet: true
           soft_fail: false
