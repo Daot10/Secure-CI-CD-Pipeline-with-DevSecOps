@@ -132,7 +132,7 @@ describe('createReceipt', () => {
     // must not still carry the template's placeholder price.
     const line = receipt.lineItems.find((item) => item.sku === 'BLEND');
     if (line) expect(line.unitPrice).toBe(999);
-    expect(db.receipts.get(receipt.id)).resolves.toBeDefined();
+    await expect(db.receipts.get(receipt.id)).resolves.toBeDefined();
   });
 
   it('starts the receipt as a draft', async () => {

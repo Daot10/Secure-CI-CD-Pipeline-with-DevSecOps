@@ -146,3 +146,96 @@ receiptforge/
 ├── package.json
 ├── package-lock.json
 └── vite.config.ts
+
+###### Troubleshoting Errerus critiques et Correction
+
+- trouve un processus et le kill
+  _netstat -ano | findstr :3000_
+  _taskkill /PID 14820 /F_
+
+remplacer le ID 14820 par celui du processus en cours
+
+- Lenteur et duree longue de la creation de l'image docker par terraform apply
+  Build le projet manuellement a la racine du projet avec detail lors de l'execution
+  et lancer pendance temps le terraform apply dans le dossier terraform
+
+_docker build --progress=plain -t receiptforge:local ._
+
+une fois le build ressui, terraform execute le container rapidement, qlq secondes.
+
+**Le CICD**
+
+je viens d'obtenir deux erreurs critiques de securite sur:
+
+- Job: qualite du code
+
+6s
+Run npm run typecheck
+
+> receiptforge@1.0.0 typecheck
+> tsc -b --noEmit false --emitDeclarationOnly false
+
+Error: tsconfig.json(9,35): error TS5096: Option 'allowImportingTsExtensions' can only be used when either 'noEmit' or 'emitDeclarationOnly' is set.
+Error: Process completed with exit code 1.
+
+- job: Audit des dependences
+
+zod <4.6.6
+Severity: high
+Zod can exhaust memory while validating oversized constrained collections - https://github.com/advisories/GHSA-mrhx-c7xc-m3w5
+fix available via `npm audit fix --force`
+Will install zod@4.6.7, which is a breaking change
+node_modules/zod
+
+15 vulnerabilities (6 moderate, 4 high, 5 critical)
+
+To address issues that do not require attention, run:
+npm audit fix
+
+To address all issues (including breaking changes), run:
+npm audit fix --force
+Error: Process completed with exit code 1.
+
+**Resolution**
+
+- Erreur TypeScript
+
+L'option _allowImportingTsExtensions_ du _tsconfig.json_ exige que TypeScript n'émette aucun fichier (_noEmit: true_), alors il faut que le script typecheck passe actuellement _--noEmit false_.
+
+Dnas le fichier package.json, je remplace le script "typecheck" par :
+_"typecheck": "tsc --noEmit"_
+
+et j'efface _--emitDeclarationOnly false_ à la fin de cette ligne : ils écrasent le _"noEmit": true_ du tsconfig.json et entrent en conflit avec _"allowImportingTsExtensions": true_.
+
+puis je le teste manuellement en local avec :
+_npm run typecheck_
+
+- Erreur des vulnérabilités
+
+Le pipeline lance _npm audit --audit-level=high_, qui échoue car il y a 4 vulnérabilités high et 5 critical, notamment sur zod < 4.6.6 (corrigée dans 4.6.6 / 4.6.7).
+
+je lance le correctif avec :
+
+_npm audit fix_ ou _npm audit fix --force_
+
+ou faire la mise a jour de zod si ca persiste
+
+_npm install zod@latest_
+_npm run typecheck_
+_npm test_
+_npm run build_
+
+ensuite je verifie manuellement que ca marche avant le nouveau push avec :
+_npm audit --audit-level=high_
+
+**Vérifier que npm ci, les tests et le build passent en local**
+
+j'exécution exactement la même séquence que le Job 1 sur GitHub Actions pour voir si ca passe :
+
+_npm ci_
+_npm run typecheck_
+_npm test_
+_npm run build_
+
+_npm ci_ échoue sur le conflit _@vitejs/plugin-react / vite@8_, je met à jour le plugin React pour aligner les peer dependencies :
+_npm install -D @vitejs/plugin-react@latest_
