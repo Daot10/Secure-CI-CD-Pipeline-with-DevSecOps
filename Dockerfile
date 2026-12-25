@@ -25,7 +25,7 @@ RUN npm run build
 FROM nginx:stable-alpine AS production
 
 # Mettre à jour les paquets Alpine pour corriger les CVE (ex. busybox)
-RUN apk update --no-cache
+RUN apk update && apk upgrade --no-cache
 
 # Suppression de la configuration Nginx par défaut
 RUN rm /etc/nginx/conf.d/default.conf

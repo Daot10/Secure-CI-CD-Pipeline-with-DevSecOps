@@ -279,7 +279,7 @@ _docker build -t receiptforge:scan ._
 
 _docker run --rm -v //var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --severity CRITICAL,HIGH --exit-code 1 --ignore-unfixed receiptforge:scan_
 
-\*\*Correction du DNS dans Docker Desktop sur Windows (pour tes builds locaux)
+**Correction du DNS dans Docker Desktop sur Windows (pour tes builds locaux)**
 
 1. Ouvre Docker Desktop > Settings (icône engrenage en haut à droite) > Docker Engine.
 2. Ajoute la clé "dns" dans le bloc JSON :json
