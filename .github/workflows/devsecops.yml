@@ -150,14 +150,29 @@ jobs:
             .
 
       # Analyse des vulnérabilités de l'image
+
+      # Ici je fixe moi meme la version
+      #- name: Scan Docker image with Trivy
+      #uses: aquasecurity/trivy-action@v0.33.1
+      #with:
+      #version: v0.69.3
+      #image-ref: receiptforge:scan
+      #format: table
+      #severity: CRITICAL,HIGH
+      #exit-code: "1"
+      #ignore-unfixed: true
+
+      # Ceci permet de telecharger la derniere version de trivy automatiquement
       - name: Scan Docker image with Trivy
-        uses: aquasecurity/trivy-action@v0.33.1
-        with:
-          image-ref: receiptforge:scan
-          format: table
-          severity: CRITICAL,HIGH
-          exit-code: "1"
-          ignore-unfixed: true
+        run: |
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:latest image \
+            --format table \
+            --severity CRITICAL,HIGH \
+            --exit-code 1 \
+            --ignore-unfixed \
+            receiptforge:scan
 
   # ==========================================
   # JOB 5 : PUBLISH TO DOCKER HUB
